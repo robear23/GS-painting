@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Paintbrush, Droplets, Home, Sparkles } from "lucide-react";
 
 const services = [
@@ -9,24 +10,28 @@ const services = [
     description:
       "Comprehensive wall, ceiling, and precision woodwork painting tailored to refresh any room.",
     icon: <Paintbrush className="w-8 h-8 text-brand-primary" />,
+    image: "/interior-painting.png",
   },
   {
     title: "Bathroom & Kitchen Refurbishments",
     description:
       "Specialized moisture-resistant painting, clean-line updates, and decorative styling for high-use spaces.",
     icon: <Droplets className="w-8 h-8 text-brand-secondary" />,
+    image: "/kitchen-bathroom.png",
   },
   {
     title: "Full Property Makeovers",
     description:
       "Complete internal aesthetic upgrades for domestic homes looking for a professional, cohesive look.",
     icon: <Home className="w-8 h-8 text-brand-primary" />,
+    image: "/property-makeover.png",
   },
   {
     title: "Surface Preparation",
     description:
       "Meticulous sanding, filling, and priming surfaces to guarantee a sleek, long-lasting finish.",
     icon: <Sparkles className="w-8 h-8 text-brand-secondary" />,
+    image: "/surface-prep.png",
   },
 ];
 
@@ -82,21 +87,38 @@ export default function Services() {
               key={index}
               variants={itemVariants}
               whileHover={{ y: -5 }}
-              className="bg-brand-surface p-8 rounded-2xl border border-transparent hover:border-brand-primary/30 shadow-sm hover:shadow-xl transition-all duration-300 group relative overflow-hidden"
+              className="bg-brand-surface rounded-2xl border border-transparent hover:border-brand-primary/30 shadow-sm hover:shadow-xl transition-all duration-300 group relative overflow-hidden flex flex-col h-full"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              
-              <div className="w-16 h-16 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6 relative z-10 group-hover:scale-110 transition-transform duration-300">
-                {service.icon}
+              {/* Service Image */}
+              <div className="relative h-60 w-full overflow-hidden">
+                <Image
+                  src={service.image}
+                  alt={service.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
               </div>
-              
-              <h3 className="text-2xl font-bold text-brand-slate mb-4 relative z-10">
-                {service.title}
-              </h3>
-              
-              <p className="text-brand-slate/70 leading-relaxed relative z-10">
-                {service.description}
-              </p>
+
+              {/* Service Details */}
+              <div className="p-8 relative flex-1 flex flex-col justify-between">
+                <div className="absolute inset-0 bg-gradient-to-br from-brand-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                <div className="relative z-10">
+                  <div className="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 border border-brand-primary/5">
+                    {service.icon}
+                  </div>
+                  
+                  <h3 className="text-2xl font-bold text-brand-slate mb-4">
+                    {service.title}
+                  </h3>
+                  
+                  <p className="text-brand-slate/70 leading-relaxed">
+                    {service.description}
+                  </p>
+                </div>
+              </div>
             </motion.div>
           ))}
         </motion.div>
@@ -104,3 +126,4 @@ export default function Services() {
     </section>
   );
 }
+
